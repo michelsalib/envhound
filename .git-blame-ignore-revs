@@ -1,3 +1,5 @@
 # Formatting-only commits, skipped by git blame (git config blame.ignoreRevsFile .git-blame-ignore-revs) and GitHub
 # Format the codebase with Biome's defaults
 b5604930bbf240df9d7deffbc449f4304871dcb4
+# Format the codebase with bun fmt's defaults
+5c8bfcea83cc246c4ea5660a3a4cd852e4a9f2c3
