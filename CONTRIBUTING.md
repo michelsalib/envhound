@@ -11,8 +11,10 @@ You need [Bun](https://bun.sh) (the version in `.bun-version`) and Node 20 or ne
 bun install
 bun run dev -- blame PATH   # run from source
 bun test                    # unit tests, real bash on test/fixtures/home, the built file on node
-bun run typecheck
-bun run lint                # Biome: formatting and lint; `bunx biome check --write` fixes most of it
+bun check                   # type check
+bun lint                    # `bun lint --fix` fixes most of it
+bun fmt                     # format
+bun run build:bin           # dist/bin: the standalone binary for this machine
 ```
 
 On Windows, the tests read and write a scratch registry key instead of tracing bash.

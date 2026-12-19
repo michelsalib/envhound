@@ -201,7 +201,6 @@ export function verify(
 		return c.slice(ours + 1).map((a) => where(a, loc.home));
 	};
 	const path = (trace.final.PATH ?? "").split(":");
-	// biome-ignore lint/suspicious/useIterableCallbackReturn: the switch covers every op kind, and each case returns
 	return ops.map((op): Check => {
 		switch (op.kind) {
 			case "set": {
@@ -263,7 +262,6 @@ export function currentShellCommands(
 	showSecrets = false,
 	home = "",
 ): string[] {
-	// biome-ignore lint/suspicious/useIterableCallbackReturn: the switch covers every op kind, and each case returns
 	return ops.flatMap((op) => {
 		switch (op.kind) {
 			case "set":

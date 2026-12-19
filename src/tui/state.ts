@@ -62,9 +62,7 @@ export interface Data {
 }
 
 export type TabDef =
-	| { kind: "vars" }
-	| { kind: "path" }
-	| { kind: "dotenv"; file: string };
+	{ kind: "vars" } | { kind: "path" } | { kind: "dotenv"; file: string };
 
 export type PromptKind =
 	| { kind: "filter" }
@@ -110,9 +108,7 @@ export interface Key {
 }
 
 export type Effect =
-	| { kind: "quit" }
-	| { kind: "write" }
-	| { kind: "open"; at: Location };
+	{ kind: "quit" } | { kind: "write" } | { kind: "open"; at: Location };
 
 export function tabs(s: State): TabDef[] {
 	return [

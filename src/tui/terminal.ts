@@ -31,9 +31,9 @@ export interface MouseEvent {
 
 // SGR: ESC [ < b ; x ; y M (press) or m (release). X10, for terminals without SGR: ESC [ M and three bytes, each +32.
 const MOUSE_SEQ =
-	// biome-ignore lint/suspicious/noControlCharactersInRegex: matching escape sequences is the point
+	// eslint-disable-next-line no-control-regex -- matching escape sequences is the point
 	/\x1b\[<(\d+);(\d+);(\d+)([Mm])|\x1b\[M([\s\S])([\s\S])([\s\S])/g;
-// biome-ignore lint/suspicious/noControlCharactersInRegex: matching escape sequences is the point
+// eslint-disable-next-line no-control-regex -- matching escape sequences is the point
 const PARTIAL = /\x1b\[(<[\d;]*|M[\s\S]{0,2})$/;
 
 /**

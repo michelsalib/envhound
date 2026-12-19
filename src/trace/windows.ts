@@ -330,7 +330,9 @@ exit $proc.ExitCode`;
 				message = readFileSync(error, "utf8")
 					.replace(/^\uFEFF/, "")
 					.trim();
-			} catch {}
+			} catch {
+				// no error file: stderr is all there is
+			}
 			throw new Error(
 				`could not write the machine's variables: ${message || `exit status ${r.status}`}`,
 			);

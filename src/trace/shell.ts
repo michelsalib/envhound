@@ -93,7 +93,9 @@ export function runShell(
 		let env = "";
 		try {
 			env = readFileSync(envFile, "utf8");
-		} catch {}
+		} catch {
+			// not written: handled below
+		}
 		if (!env)
 			throw new Error(
 				`${name} startup files did not finish (exit status ${r.status}); an 'exec' or 'exit' in a startup file stops the trace`,

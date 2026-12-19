@@ -235,7 +235,6 @@ export function verifyWindows(ops: EditOp[], trace: Trace): Check[] {
 	const last = (name: string) => chain(trace, name).at(-1);
 	const stored = (name: string, scope: Scope) =>
 		chain(trace, name).find((a) => a.at.file === KEY[scope]);
-	// biome-ignore lint/suspicious/useIterableCallbackReturn: the switch covers every op kind, and each case returns
 	return ops.map((op): Check => {
 		switch (op.kind) {
 			case "set": {
@@ -302,7 +301,6 @@ export function powershellCommands(
 	ops: EditOp[],
 	showSecrets = false,
 ): string[] {
-	// biome-ignore lint/suspicious/useIterableCallbackReturn: the switch covers every op kind, and each case returns
 	return ops.flatMap((op) => {
 		switch (op.kind) {
 			case "set":

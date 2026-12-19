@@ -91,7 +91,7 @@ export function tilde(s: string, home: string): string {
 /** One-line form of a value: control characters made visible. */
 const oneLine = (s: string) =>
 	s.replace(/\n/g, "\\n").replace(
-		// biome-ignore lint/suspicious/noControlCharactersInRegex: matching control characters is the point
+		// eslint-disable-next-line no-control-regex -- matching control characters is the point
 		/[\x00-\x1f\x7f]/g,
 		(c) => `\\x${c.charCodeAt(0).toString(16).padStart(2, "0")}`,
 	);

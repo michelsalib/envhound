@@ -43,7 +43,7 @@ type Styles = ReturnType<typeof styles>;
 /** Cut or pad plain text to exactly `w` columns. */
 function cell(s: string, w: number): string {
 	if (w <= 0) return "";
-	// biome-ignore lint/suspicious/noControlCharactersInRegex: matching control characters is the point
+	// eslint-disable-next-line no-control-regex -- matching control characters is the point
 	const clean = s.replace(/[\x00-\x1f\x7f]/g, " ");
 	const chars = [...clean];
 	return chars.length > w
@@ -59,7 +59,7 @@ const DETAIL_LINES = 4;
 
 /** `text` in lines of `width` columns, at most `max`; the last ends with … when the text is longer. */
 export function wrap(text: string, width: number, max: number): string[] {
-	// biome-ignore lint/suspicious/noControlCharactersInRegex: matching control characters is the point
+	// eslint-disable-next-line no-control-regex -- matching control characters is the point
 	const chars = [...text.replace(/[\x00-\x1f\x7f]/g, " ")];
 	const w = Math.max(1, width);
 	const lines: string[] = [];

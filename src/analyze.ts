@@ -287,7 +287,9 @@ export function resolveCommand(
 					let target: string | undefined;
 					try {
 						target = realpathSync(file);
-					} catch {}
+					} catch {
+						// a broken link: no target
+					}
 					return { file, target: target === file ? undefined : target, entry };
 				}),
 		);

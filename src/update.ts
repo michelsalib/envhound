@@ -235,7 +235,7 @@ export function tarFile(tgz: Buffer, path: string): Buffer | undefined {
 	const tar = gunzipSync(tgz);
 	const text = (at: number, len: number) =>
 		tar.toString("utf8", at, at + len).replace(/\0.*$/s, "");
-	for (let at = 0; at + 512 <= tar.length; ) {
+	for (let at = 0; at + 512 <= tar.length;) {
 		const name = text(at, 100);
 		if (!name) return undefined; // the zero blocks at the end
 		const prefix = text(at + 345, 155);
@@ -354,7 +354,9 @@ export function replaceBinary(
 	rmSync(tmp, { force: true });
 	try {
 		rmSync(old, { force: true });
-	} catch {} // still running: it goes next time
+	} catch {
+		// still running: it goes next time
+	}
 	writeFileSync(tmp, data, {
 		mode: statSync(target).mode & 0o7777,
 		flag: "wx",

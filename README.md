@@ -317,9 +317,10 @@ bun install
 bun run dev -- blame PATH   # run from source
 bun test                    # unit tests + real bash on test/fixtures/home + built CLI on node
                             # (on Windows: the registry, install.ps1 and PowerShell completion instead of bash)
-bun run typecheck
-bun run lint                # Biome: formatting and lint
+bun check                   # type check
+bun lint && bun fmt         # lint, format
 bun run build               # dist/envhound.js, plain JS for node >= 20
+bun run build:bin           # dist/bin: the standalone binary for this machine, compiled ahead of time
 ```
 
 Source uses only `node:` APIs so the build runs on both Node and Bun. See [CONTRIBUTING.md](CONTRIBUTING.md)
