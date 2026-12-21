@@ -2,12 +2,13 @@
 
 All notable changes to envhound. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.7.2 (2026-12-21)
 
 ### Changed
 
 - The standalone binaries are compiled to machine code ahead of time (Bun 1.5's `bun compile`), each
-  on its own OS: about 47 MB instead of 161 MB, and they start in about a third of the time.
+  on its own OS: much smaller (on Linux x64, 47 MB instead of 161 MB), and they start in about a third
+  of the time.
 
 ## 0.7.1 (2026-10-27)
 
