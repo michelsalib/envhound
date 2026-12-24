@@ -14,7 +14,6 @@ describe("complete", () => {
     expect(names([""])).toEqual([
       "list",
       "blame",
-      "why",
       "doctor",
       "path",
       "dotenv",

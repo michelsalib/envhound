@@ -107,7 +107,7 @@ jobs:
         shell: bash
         run: |
           "dist/bin/$BIN" --version
-          "dist/bin/$BIN" why bun
+          "dist/bin/$BIN" path > /dev/null
           "dist/bin/$BIN" list > /dev/null
           "dist/bin/$BIN" doctor > /dev/null || [ $? -eq 1 ]
         env:

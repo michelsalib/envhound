@@ -23,7 +23,7 @@ not pick up the value you just changed? envhound answers those in one command, b
 starts (or, on Windows, how the registry is read) and pointing at the exact line or key behind every value.
 
 <p align="center">
-  <img src="docs/demo.gif" width="860" alt="envhound blame PATH credits each PATH entry to its startup line; envhound why python3 shows the pyenv shim wins over two other copies; envhound blame EDITOR shows ~/.zshrc overrides ~/.zshenv; envhound set EDITOR=code --dry-run warns that ~/.zshrc would still win and shows the diff; envhound edit stages a new variable and a PATH directory, then reviews the diff, writes it and checks a fresh shell gets both">
+  <img src="docs/demo.gif" width="860" alt="envhound blame PATH credits each PATH entry to its startup line; envhound blame EDITOR shows ~/.zshrc overrides ~/.zshenv; envhound set EDITOR=code --dry-run warns that ~/.zshrc would still win and shows the diff; envhound edit stages a new variable and a PATH directory, then reviews the diff, writes it and checks a fresh shell gets both">
 </p>
 When you want to change something, it shows a diff, backs up, writes, and checks the result.
 
@@ -120,7 +120,6 @@ rename. Downloads are https only.
 | `envhound` / `envhound list`                                    | every exported variable, with the startup `file:line` (on Windows, the registry key) that sets it                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `envhound blame VAR`                                            | every startup `file:line` (on Windows, registry key) that assigns `VAR`, in order; for `PATH`, what each step added or removed                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `envhound doctor`                                               | every problem with the environment a new shell gets, each with the startup line it comes from and how to fix it (a ready `envhound` command when envhound can do it): PATH entries that are missing, duplicated, relative or writable by anyone, version managers fighting over a language (nvm and volta, pyenv and conda…), variables programs read but never exported, lines with no effect, values set in several of your files, zsh exports only `~/.zshrc` makes, secrets in startup files other users can read. Exits 1 on errors |
-| `envhound why COMMAND`                                          | which file `COMMAND` runs (on Windows, with `PATHEXT`), the `PATH` entry and startup line that put it first, the files it hides, and whether a fresh login shell would run another one. Exits 1 when it is not found                                                                                                                                                                                                                                                                                                                     |
 | `envhound path`                                                 | the current `PATH` one entry per line, who added each entry, missing directories and duplicates                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `envhound dotenv [FILE…]`                                       | for each key of a `.env` file (default `./.env`): its value (with `$VAR`, `${VAR}` and `${VAR:-default}` expanded from your shell, then from the lines above), and whether it is new, same as your shell, or in conflict (with the startup line behind the shell's value); plus syntax problems and duplicates, and warnings for expansion. Exits 1 on problems, not on warnings                                                                                                                                                         |
 | `envhound set NAME=value…`                                      | set variables for future login shells (see below)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -302,13 +301,14 @@ Planned: fish, PowerShell profiles, and a `.deb`.
 
 ## The pack
 
-envhound has a sibling, built the same way: one small file for Node or Bun, or a standalone binary,
-nothing to configure.
+envhound has two siblings, built the same way: one small file for Node or Bun, or a standalone
+binary, nothing to configure.
 
 | Tool                                                    | What it finds                                                                                                  | Try it                      |
 | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | **envhound**                                            | which startup file (or registry key) sets each environment variable, and your `PATH`                           | `npx @michelsalib/envhound` |
 | **[nethound](https://github.com/michelsalib/nethound)** | which process or container listens on each port, who can reach it, and how everything on your machine connects | `npx @michelsalib/nethound` |
+| **[apphound](https://github.com/michelsalib/apphound)** | which file a command runs, how it was installed, and how to update it                                          | `npx @michelsalib/apphound` |
 
 ## Development
 

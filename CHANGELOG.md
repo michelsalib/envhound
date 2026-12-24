@@ -2,6 +2,14 @@
 
 All notable changes to envhound. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### Removed
+
+- `envhound why`. [apphound](https://github.com/michelsalib/apphound) does it: `apphound NAME` shows
+  which file runs, its `PATH` position, the copies it hides, how it was installed and how to update it.
+  The startup line that put its directory in `PATH` is in `envhound path`.
+
 ## 0.7.2 (2026-12-21)
 
 ### Changed

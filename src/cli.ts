@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import pkg from "../package.json" with { type: "json" };
-import { blame, envRows, pathEntries, why } from "./analyze.ts";
+import { blame, envRows, pathEntries } from "./analyze.ts";
 import {
   type CompletionShell,
   complete,
@@ -36,7 +36,6 @@ import {
   renderDotenv,
   renderList,
   renderPath,
-  renderWhy,
   shown,
   tilde,
 } from "./format.ts";
@@ -270,21 +269,6 @@ async function main(argv: string[]): Promise<number> {
         () => findings,
       );
       return findings.some((f) => f.severity === "error") ? 1 : 0;
-    }
-    case "why": {
-      const cmd = args[0];
-      if (!cmd || args.length > 1)
-        return usage("why needs one command name, e.g. envhound why python3");
-      if (/[\\/]/.test(cmd))
-        return usage(
-          `'${cmd}' is a path: the shell runs it without searching PATH`,
-        );
-      const report = why(trace(), cmd, process.env);
-      print(
-        () => renderWhy(report, opts),
-        () => report,
-      );
-      return report.matches.length ? 0 : 1;
     }
     case "path": {
       const [sub, ...dirs] = args;
