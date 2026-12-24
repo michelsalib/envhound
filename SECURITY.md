@@ -15,7 +15,7 @@ Only the latest release gets security fixes.
 
 These are worth knowing when you judge what counts as a vulnerability:
 
-- **It runs your startup files.** `envhound list`, `blame`, `why` and `path` start your login shell
+- **It runs your startup files.** `envhound list`, `blame` and `path` start your login shell
   (`bash -lixc` or `zsh -lixc`) with a clean environment, so your `~/.bash_profile`, `~/.bashrc`,
   `~/.zprofile`, `~/.zshrc` and what they source run once, as when you open a terminal. That shell
   runs without access to your terminal.

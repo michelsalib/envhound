@@ -73,16 +73,6 @@ step added or removed.`,
     options: ["json", "show-secrets", ...TRACED],
     examples: ["envhound blame PATH", "envhound blame EDITOR"],
   },
-  why: {
-    group: "read",
-    usage: ["why COMMAND"],
-    summary: "which file COMMAND runs, and the line behind it",
-    about: `Shows which file COMMAND runs, the PATH entry it comes from and the startup line
-that added that entry, the files of the same name it hides, and whether a new
-shell would run another one. Exits 1 when COMMAND is not in PATH.`,
-    options: ["json", ...TRACED],
-    examples: ["envhound why python3", "envhound why node --json"],
-  },
   path: {
     group: "read",
     usage: ["path", "path add DIR... [--append]", "path remove DIR..."],
@@ -294,7 +284,8 @@ your startup files once. On Windows it reads the registry instead.
 Once a week it asks npm in the background whether a newer version exists;
 ENVHOUND_NO_UPDATE_CHECK=1 turns this off.
 
-From the same pack: nethound, what listens on each port and who reaches it.
-  npx @michelsalib/nethound
+From the same pack:
+  nethound, what listens on each port:          npx @michelsalib/nethound
+  apphound, how each program was installed:     npx @michelsalib/apphound
 `;
 }
